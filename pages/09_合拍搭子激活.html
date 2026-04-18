@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>09 合拍搭子激活</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .interest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
+  .interest-card {
+    padding: var(--sp-3); border: 1.5px solid var(--border); border-radius: var(--r-md);
+    background: var(--bg-base); cursor: pointer; text-align: center;
+    font-size: var(--fs-sm); color: var(--fg); transition: all var(--d-fast) var(--ease-std);
+    display: flex; align-items: center; gap: var(--sp-2); justify-content: center;
+  }
+  .interest-card.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+  .progress-mini { font-size: var(--fs-xs); color: var(--fg-mute); margin-bottom: 6px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="04_首页_已激活.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">合拍搭子</h1>
+      <div class="page-subtitle">告诉分身你喜欢什么 · 至少 3 个</div>
+    </div>
+
+    <div class="interest-grid">
+      <div class="interest-card is-active">🥾 徒步</div>
+      <div class="interest-card is-active">☕ 咖啡</div>
+      <div class="interest-card">🎬 看电影</div>
+      <div class="interest-card is-active">📚 看书</div>
+      <div class="interest-card">🎮 游戏</div>
+      <div class="interest-card is-active">🎵 音乐</div>
+      <div class="interest-card">🍜 美食</div>
+      <div class="interest-card">🏋️ 健身</div>
+    </div>
+    <button class="btn btn-secondary btn-sm btn-block mt-3">+ 我有更具体的（共 60+）</button>
+
+    <div class="section-h">已选 (4)</div>
+    <div class="row gap-2 wrap">
+      <div class="chip is-active">🥾 徒步</div>
+      <div class="chip is-active">☕ 咖啡</div>
+      <div class="chip is-active">📚 看书</div>
+      <div class="chip is-active">🎵 音乐</div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="progress-mini">已选 4 / 推荐 ≥3 · 选越多分身越懂你</div>
+    <button class="btn btn-primary btn-block" data-nav="04_首页_已激活.html">完成激活</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.interest-card').forEach(c => c.addEventListener('click', () => c.classList.toggle('is-active')));
+</script>
+</body>
+</html>

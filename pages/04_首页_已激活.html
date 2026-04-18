@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>04 首页·已激活</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .skel-card { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4); }
+  .match-list { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: var(--sp-3); }
+  .match-card {
+    background: var(--bg-base); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--sp-4); position: relative; overflow: hidden;
+  }
+  .match-card .top { display: flex; align-items: center; gap: var(--sp-3); }
+  .match-card .name { font-size: var(--fs-md); font-weight: 600; color: var(--fg); letter-spacing: -0.2px; }
+  .match-card .meta { font-size: var(--fs-xs); color: var(--fg-mute); margin-top: 2px; }
+  .pct { margin-left: auto; font-size: var(--fs-sm); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="home-greet">
+      <div class="hg-l">
+        <h1>今天有 <span style="color:var(--accent)">3</span> 个</h1>
+        <p>分身昨晚替你看了 24 个人</p>
+      </div>
+      <div class="hg-r" data-nav="08_我的_分身管理台.html" title="分身">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </div>
+    </div>
+
+    <!-- Bento 模块卡：5 场景 -->
+    <div class="bento-grid">
+      <div class="scene-card" data-nav="16_匹配卡详情.html" style="--scene-c:rgba(94,106,210,0.55)">
+        <div class="row gap-3" style="align-items:center">
+          <div class="sc-icon" style="background:rgba(94,106,210,0.16);color:var(--scene-pal)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <div class="grow"><div class="sc-name">合拍搭子</div><div class="sc-meta">2 张新匹配</div></div>
+        </div>
+        <div class="sc-status">
+          <div>
+            <div class="sc-num">2 <small>新</small></div>
+            <div class="sc-stack mt-2">
+              <span class="av" style="background:linear-gradient(135deg,#5E6AD2,#818CF8)">小</span>
+              <span class="av" style="background:linear-gradient(135deg,#A78BFA,#C084FC)">林</span>
+            </div>
+          </div>
+          <span class="sc-arrow">›</span>
+        </div>
+      </div>
+
+      <div class="scene-card" data-nav="10_合拍伴侣激活.html" style="--scene-c:rgba(192,132,252,0.55)">
+        <div class="row gap-3" style="align-items:center">
+          <div class="sc-icon" style="background:rgba(192,132,252,0.16);color:var(--scene-couple)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="grow"><div class="sc-name">合拍伴侣</div><div class="sc-meta">本周公布</div></div>
+        </div>
+        <div class="sc-status">
+          <div>
+            <div class="sc-num" style="font-size:var(--fs-md);font-weight:600">周四 20:00</div>
+            <div class="sc-meta mt-2">分身正在筛选 · 还有 2 天</div>
+          </div>
+          <span class="sc-arrow">›</span>
+        </div>
+      </div>
+
+      <div class="scene-card" data-nav="16_匹配卡详情.html" style="--scene-c:rgba(56,189,248,0.55)">
+        <div class="row gap-3" style="align-items:center">
+          <div class="sc-icon" style="background:rgba(56,189,248,0.16);color:var(--scene-job)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="grow"><div class="sc-name">实习求职</div><div class="sc-meta">1 个新内推</div></div>
+        </div>
+        <div class="sc-status">
+          <div>
+            <div class="sc-num">1 <small>新</small></div>
+            <div class="sc-stack mt-2">
+              <span class="av" style="background:linear-gradient(135deg,#38BDF8,#7DD3FC)">阿</span>
+            </div>
+          </div>
+          <span class="sc-arrow">›</span>
+        </div>
+      </div>
+
+      <div class="scene-card dim" data-nav="12_技能交换激活.html" style="--scene-c:rgba(245,158,11,0.45)">
+        <div class="row gap-3" style="align-items:center">
+          <div class="sc-icon" style="background:rgba(245,158,11,0.16);color:var(--scene-skill)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/></svg>
+          </div>
+          <div class="grow"><div class="sc-name">技能交换</div><div class="sc-meta">我会的 ↔ 我想学</div></div>
+        </div>
+        <span class="sc-badge-off">未激活</span>
+        <span class="sc-hover-hint">点击设置 →</span>
+      </div>
+
+      <div class="scene-card span-2 dim" data-nav="13_易物激活.html" style="--scene-c:rgba(16,185,129,0.45)">
+        <div class="row gap-3" style="align-items:center">
+          <div class="sc-icon" style="background:rgba(16,185,129,0.16);color:var(--scene-swap)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <div class="grow"><div class="sc-name">易物</div><div class="sc-meta">书 / 盲盒 / 手办 / 潮玩</div></div>
+        </div>
+        <span class="sc-badge-off">未激活</span>
+        <span class="sc-hover-hint">点击设置 →</span>
+      </div>
+    </div>
+
+    <div class="section-h">✨ 今日高合拍</div>
+    <div class="hot-rail">
+      <div class="hot-card" data-nav="16_匹配卡详情.html">
+        <div class="top">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#5E6AD2,#818CF8);color:#fff">小</div>
+          <div class="name">小野同学</div>
+          <span class="pct">92%</span>
+        </div>
+        <div class="quote-mini">你们都喜欢周末徒步、都是 i 人，TA 在找一个不用尬聊的搭子。</div>
+      </div>
+      <div class="hot-card" data-nav="16_匹配卡详情.html">
+        <div class="top">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#38BDF8,#7DD3FC);color:#fff">阿</div>
+          <div class="name">阿杰</div>
+          <span class="pct" style="color:var(--scene-job)">87%</span>
+        </div>
+        <div class="quote-mini">TA 在字节做前端 2 年，看了你的目标岗位，说可以聊聊。</div>
+      </div>
+    </div>
+
+    <div class="section-h">📋 全部今日匹配</div>
+    <div class="match-list">
+      <div class="match-card" data-nav="16_匹配卡详情.html">
+        <div class="top">
+          <div class="avatar" style="background:linear-gradient(135deg,#5E6AD2,#818CF8);color:#fff">小</div>
+          <div class="grow">
+            <div class="name">小野同学</div>
+            <div class="meta">浙大 · 大三 · ENFP</div>
+          </div>
+          <div class="pct">92%</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px"><span class="tag tag-pal">合拍搭子</span><span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">徒步</span><span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">i 人</span></div>
+        <div class="quote mt-3">我替你和 TA 聊过——你们都喜欢周末徒步、都是 i 人，TA 在找一个不用尬聊的搭子，正好。</div>
+        <button class="btn btn-primary btn-sm btn-block mt-3" data-copy-wechat onclick="event.stopPropagation()">复制 TA 的微信号</button>
+      </div>
+
+      <div class="match-card" data-nav="16_匹配卡详情.html">
+        <div class="top">
+          <div class="avatar" style="background:linear-gradient(135deg,#38BDF8,#7DD3FC);color:#fff">阿</div>
+          <div class="grow">
+            <div class="name">阿杰</div>
+            <div class="meta">复旦 · 大四 · 计算机</div>
+          </div>
+          <div class="pct" style="color:var(--scene-job)">87%</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px"><span class="tag tag-job">实习求职</span><span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">前端</span><span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">字节内推</span></div>
+        <div class="quote mt-3" style="border-left-color:var(--scene-job)">TA 在字节做前端 2 年，看了你的目标岗位，说可以聊聊。</div>
+        <button class="btn btn-secondary btn-sm btn-block mt-3" data-copy-wechat onclick="event.stopPropagation()">复制 TA 的微信号</button>
+      </div>
+
+      <div class="match-card" data-nav="16_匹配卡详情.html">
+        <div class="top">
+          <div class="avatar">林</div>
+          <div class="grow">
+            <div class="name">林夕</div>
+            <div class="meta">北师大 · 研一 · INTJ</div>
+          </div>
+          <div class="pct">76%</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px"><span class="tag tag-pal">合拍搭子</span><span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">咖啡</span></div>
+        <div class="quote mt-3">TA 也在找一个工作日早起喝咖啡的人。</div>
+        <button class="btn btn-secondary btn-sm btn-block mt-3" data-copy-wechat onclick="event.stopPropagation()">复制 TA 的微信号</button>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tabbar-item is-active" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1L1 12h3v9h7v-6h2v6h7v-9h3L12 2.1z"/></svg><span>首页</span></div>
+    <div class="tabbar-item" data-tab="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg><span>圈子</span></div>
+    <div class="tabbar-item" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>我的</span></div>
+  </div>
+</div>
+<script src="_nav.js"></script>
+</body>
+</html>

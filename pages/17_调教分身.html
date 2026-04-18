@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>17 调教分身</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .qa-bubble {
+    background: var(--accent-soft); padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--r-md); border-radius: 16px 16px 16px 4px;
+    color: var(--fg); font-size: var(--fs-base); margin-bottom: var(--sp-2);
+    max-width: 80%;
+  }
+  .clone-tag { font-size: var(--fs-xs); color: var(--accent); margin-bottom: 4px; font-weight: 600; }
+  .opts { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .opt {
+    padding: var(--sp-3); background: var(--bg-base); border: 1.5px solid var(--border);
+    border-radius: var(--r-md); cursor: pointer; transition: all var(--d-fast) var(--ease-std);
+  }
+  .opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .opt.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .qa-block { margin-bottom: var(--sp-5); }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="08_我的_分身管理台.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">调教分身</h1>
+      <div class="page-subtitle">每答一题，分身就更懂你 +8%</div>
+    </div>
+
+    <div class="qa-block">
+      <div class="clone-tag">分身问</div>
+      <div class="qa-bubble">你周末更想做什么？</div>
+      <div class="opts">
+        <div class="opt">在家躺着、看剧、打游戏</div>
+        <div class="opt is-active">出门走走，但不用很远</div>
+        <div class="opt">和朋友出去玩</div>
+        <div class="opt">看情况</div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="clone-tag">分身问</div>
+      <div class="qa-bubble">你想认识什么样的人？</div>
+      <div class="opts">
+        <div class="opt is-active">有趣 · 不无聊</div>
+        <div class="opt is-active">能独处也能聊深的</div>
+        <div class="opt">外向 · 能带我玩</div>
+        <div class="opt">条件好 · 三观正</div>
+      </div>
+    </div>
+
+    <div class="qa-block">
+      <div class="clone-tag">分身问</div>
+      <div class="qa-bubble">遇到不喜欢的人，你会？</div>
+      <div class="opts">
+        <div class="opt">直接说</div>
+        <div class="opt is-active">慢慢冷淡</div>
+        <div class="opt">硬着头皮处</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="08_我的_分身管理台.html">完成</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+    o.classList.toggle('is-active');
+  }));
+</script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>08 我的·分身对话</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  /* 页内：定制顶栏 + 让 chat-flow 占满中区 */
+  .top-mini {
+    height: 44px; padding: 0 var(--sp-3); flex-shrink: 0;
+    display: flex; align-items: center; gap: var(--sp-2);
+    background: color-mix(in srgb, var(--bg-app) 80%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .top-mini .back {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--fg-mute); cursor: pointer; transition: all var(--d-fast) var(--ease-out);
+  }
+  .top-mini .back:hover { background: var(--bg-mute); color: var(--fg); }
+  .top-mini .back svg { width: 18px; height: 18px; }
+  .top-mini .title {
+    font-size: var(--fs-sm); font-weight: 600; color: var(--fg);
+    letter-spacing: -0.01em;
+  }
+  .top-mini .meta {
+    margin-left: auto; font-size: var(--fs-xs); color: var(--fg-faint);
+  }
+
+  /* 顶部分身视觉：占屏 25% */
+  .stage-area {
+    flex-shrink: 0;
+    padding: var(--sp-4) var(--sp-4) var(--sp-3);
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: linear-gradient(180deg, var(--accent-soft) 0%, transparent 100%);
+    position: relative; overflow: hidden;
+  }
+  .stage-area::before {
+    content: ''; position: absolute; inset: -40% -10% 40% -10%;
+    background: radial-gradient(ellipse at center, var(--accent-glow), transparent 60%);
+    opacity: 0.3; pointer-events: none;
+    animation: glow-rot 14s linear infinite;
+  }
+  .lp-svg { filter: drop-shadow(0 12px 32px var(--accent-glow)); position: relative; z-index: 1; }
+  .lp-name { font-size: var(--fs-md); font-weight: 600; color: var(--fg); letter-spacing: -0.015em; position: relative; z-index: 1; }
+  .lp-lvl {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 2px 10px; border-radius: var(--r-pill);
+    background: var(--bg-base); color: var(--accent); font-size: var(--fs-xs); font-weight: 600;
+    border: 1px solid var(--border); position: relative; z-index: 1;
+  }
+  .lp-lvl .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse 1.6s ease-in-out infinite; }
+
+  /* 主内容：可滚 chat-flow */
+  .chat-scroll {
+    flex: 1; overflow-y: auto; min-height: 0;
+    background: var(--bg-app);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+
+  <!-- 简化顶栏 -->
+  <div class="top-mini">
+    <div class="back" data-back="04_首页_已激活.html" title="返回">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="title">阿杰的分身</div>
+    <div class="meta">在线</div>
+  </div>
+
+  <!-- 分身视觉（占约 25%） -->
+  <div class="stage-area">
+    <svg class="lp-svg" viewBox="0 0 200 240" width="92" height="110">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="var(--accent)"/>
+          <stop offset="1" stop-color="var(--accent-strong)"/>
+        </linearGradient>
+      </defs>
+      <polygon points="100,30 138,55 132,100 100,108 68,100 62,55" fill="url(#g1)"/>
+      <polygon points="100,30 138,55 100,60" fill="rgba(255,255,255,0.22)"/>
+      <polygon points="100,30 62,55 100,60" fill="rgba(0,0,0,0.10)"/>
+      <polygon points="68,100 100,108 78,118" fill="rgba(0,0,0,0.18)"/>
+      <polygon points="132,100 100,108 122,118" fill="rgba(0,0,0,0.08)"/>
+      <polygon points="86,108 114,108 118,124 82,124" fill="var(--accent-strong)"/>
+      <polygon points="46,128 154,128 178,210 22,210" fill="url(#g1)"/>
+      <polygon points="100,128 154,128 178,210 100,210" fill="rgba(0,0,0,0.10)"/>
+      <polygon points="46,128 100,128 100,210 22,210" fill="rgba(255,255,255,0.10)"/>
+    </svg>
+    <div class="lp-name">阿杰的分身</div>
+    <div class="lp-lvl"><span class="dot"></span>Lv.4 · 已了解你 72%</div>
+  </div>
+
+  <!-- 对话流 -->
+  <div class="chat-scroll" id="chatScroll">
+    <div class="chat-flow">
+
+      <div class="bubble system">
+        <div class="b-body">— 今天 9:41 —</div>
+      </div>
+
+      <div class="bubble from-clone">
+        <div class="b-av">分</div>
+        <div class="b-body">早。今天为你看了 <b>38 个人</b>，挑出了 3 个比较合的，你回头打开首页看就行。</div>
+      </div>
+
+      <div class="bubble from-clone actionable" data-nav="17_调教分身.html">
+        <div class="b-av">分</div>
+        <div class="b-body">
+          还想再问你一个问题：<b>你周末更喜欢宅着还是出去走走？</b>知道这个我就能帮你筛掉很多不合的。
+          <div class="b-cta">点这里告诉我
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble from-clone actionable" data-nav="10_合拍伴侣激活.html">
+        <div class="b-av">分</div>
+        <div class="b-body">
+          你的<b>合拍伴侣</b>资料还差 1 张照片和择偶范围，要不要现在补上？补完我才能在周四 20:00 帮你抢一个名额。
+          <div class="b-cta">去补充
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bubble system">
+        <div class="b-body">分身升级到 Lv.4 · 解锁「主动推荐」</div>
+      </div>
+
+      <div class="bubble from-user">
+        <div class="b-body">把目标城市改成上海。</div>
+      </div>
+
+      <div class="bubble from-clone">
+        <div class="b-av">分</div>
+        <div class="b-body">好的，已记下 —— 之后我都按上海的人帮你看 ✓</div>
+      </div>
+
+      <div class="bubble from-clone actionable" data-nav="20_关于.html">
+        <div class="b-av">分</div>
+        <div class="b-body">
+          顺便提一下：以后你可以让我<b>代你接收付费匹配请求</b>，TA 想认识你需要先打动我才能拿到你的微信号。
+          <div class="b-cta">了解更多
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 底部输入框 + 快捷气泡 -->
+  <div class="chat-dock">
+    <div class="chat-input-row">
+      <button class="ic-btn" id="addBtn" title="附件">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <input type="text" class="chat-text" id="chatInput" placeholder="问问你的分身…">
+      <button class="ic-btn" id="sendBtn" title="发送">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <div class="quick-chips">
+      <div class="quick-chip" data-nav="18_基础信息编辑.html">基础信息</div>
+      <div class="quick-chip" data-nav="17_调教分身.html">调教分身</div>
+      <div class="quick-chip" data-nav="19_隐私设置.html">隐私</div>
+      <div class="quick-chip" data-nav="20_关于.html">关于</div>
+      <div class="quick-chip" data-nav="09_合拍搭子激活.html">合拍搭子</div>
+      <div class="quick-chip" data-nav="10_合拍伴侣激活.html">合拍伴侣</div>
+      <div class="quick-chip" data-nav="11_实习求职激活.html">实习求职</div>
+      <div class="quick-chip" data-nav="12_技能交换激活.html">技能交换</div>
+      <div class="quick-chip" data-nav="13_易物激活.html">易物</div>
+      <div class="quick-chip" data-toast="黑名单暂未公开">黑名单</div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabbar-item" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1L1 12h3v9h7v-6h2v6h7v-9h3L12 2.1z"/></svg><span>首页</span></div>
+    <div class="tabbar-item" data-tab="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg><span>圈子</span></div>
+    <div class="tabbar-item is-active" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>我的</span></div>
+  </div>
+</div>
+
+<script src="_nav.js"></script>
+<script>
+  // 自动滚到底
+  (function () {
+    var s = document.getElementById('chatScroll');
+    if (s) requestAnimationFrame(function () { s.scrollTop = s.scrollHeight; });
+  })();
+
+  // 输入框：发送 → 显示用户气泡 + 思考中 + 礼貌回复
+  (function () {
+    var input = document.getElementById('chatInput');
+    var sendBtn = document.getElementById('sendBtn');
+    var flow = document.querySelector('.chat-flow');
+    var scroll = document.getElementById('chatScroll');
+
+    function append(html) {
+      var div = document.createElement('div');
+      div.innerHTML = html.trim();
+      var el = div.firstChild;
+      flow.appendChild(el);
+      requestAnimationFrame(function () { scroll.scrollTop = scroll.scrollHeight; });
+      return el;
+    }
+
+    function send() {
+      var v = (input.value || '').trim();
+      if (!v) return;
+      input.value = '';
+      append('<div class="bubble from-user"><div class="b-body"></div></div>')
+        .querySelector('.b-body').textContent = v;
+
+      var thinking = append(
+        '<div class="bubble from-clone thinking">' +
+          '<div class="b-av">分</div>' +
+          '<div class="b-body"><span class="thinking-dots"><span></span><span></span><span></span></span></div>' +
+        '</div>'
+      );
+
+      setTimeout(function () {
+        thinking.querySelector('.b-body').innerHTML =
+          '收到了 ✓ 我会把这条记进你的偏好。<br>' +
+          '<span style="color:var(--fg-faint);font-size:var(--fs-xs)">（自由对话能力即将上线，目前我先帮你记下）</span>';
+        thinking.classList.remove('thinking');
+        scroll.scrollTop = scroll.scrollHeight;
+      }, 900);
+    }
+
+    sendBtn.addEventListener('click', send);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); send(); }
+    });
+  })();
+</script>
+</body>
+</html>

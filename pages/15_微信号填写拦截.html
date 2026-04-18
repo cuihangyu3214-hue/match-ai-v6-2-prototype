@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>15 微信号填写</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .scrim {
+    flex: 1; background: rgba(15,18,28,0.45);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  :root[data-theme="dark"] .scrim { background: rgba(0,0,0,0.6); }
+  .sheet {
+    width: 100%; background: var(--bg-base); border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+    padding: var(--sp-5) var(--sp-4) calc(var(--sp-4) + 24px);
+    display: flex; flex-direction: column; gap: var(--sp-3); box-shadow: var(--shadow-lg);
+  }
+  .grabber { width: 36px; height: 4px; border-radius: 2px; background: var(--border-strong); margin: 0 auto; }
+  .h-title { font-size: var(--fs-xl); font-weight: 700; color: var(--fg); }
+  .h-sub { font-size: var(--fs-sm); color: var(--fg-mute); line-height: 1.6; }
+  .loss-banner {
+    padding: var(--sp-3); background: rgba(245,158,11,0.12); color: var(--warning);
+    border-radius: var(--r-sm); font-size: var(--fs-xs); font-weight: 500;
+    display: flex; gap: 6px; align-items: flex-start;
+  }
+  .loss-banner svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+  .skip { text-align: center; font-size: var(--fs-sm); color: var(--fg-mute); padding: var(--sp-2); cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="scrim">
+    <div class="sheet">
+      <div class="grabber"></div>
+      <div class="h-title">先留下你的微信号</div>
+      <div class="h-sub">对方需要加你，也得有你的微信。<b style="color:var(--accent)">填一次，永久使用。</b></div>
+
+      <div>
+        <label class="label">你的微信号 <span style="color:var(--danger)">*</span></label>
+        <input class="input" placeholder="字母 / 数字 / _-，6-20 位">
+      </div>
+      <div>
+        <label class="label">一句话介绍（选填）</label>
+        <input class="input" placeholder="例如：i 人 / 周末徒步 / 工作日不回消息">
+      </div>
+
+      <div class="loss-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        跳过将失去本次匹配 · 对方今晚就被分配给别人
+      </div>
+
+      <button class="btn btn-primary btn-block" id="saveCopy">完成并复制</button>
+      <div class="skip" data-back="04_首页_已激活.html">下次再说</div>
+    </div>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.getElementById('saveCopy').addEventListener('click', function () {
+    MA.setFlow({ wechatFilled: true });
+    MA.toast('已复制 TA 的微信号');
+    setTimeout(function () { MA.nav('16_匹配卡详情.html'); }, 600);
+  });
+</script>
+</body>
+</html>

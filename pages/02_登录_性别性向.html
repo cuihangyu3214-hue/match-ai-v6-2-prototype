@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>02 登录</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .gender-card {
+    background: var(--bg-base); border: 2px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--sp-5);
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-2);
+    cursor: pointer; transition: all var(--d-fast) var(--ease-std);
+  }
+  .gender-card:hover { border-color: var(--border-strong); }
+  .gender-card.is-active { border-color: var(--accent); background: var(--accent-soft); }
+  .gender-card svg { width: 40px; height: 40px; color: var(--fg-mute); }
+  .gender-card.is-active svg { color: var(--accent); }
+  .gender-name { font-size: var(--fs-md); font-weight: 600; color: var(--fg); }
+  .pref-row {
+    display: flex; gap: var(--sp-2); padding: var(--sp-3); background: var(--bg-base);
+    border: 1px solid var(--border); border-radius: var(--r-md);
+  }
+  .pref-chip {
+    flex: 1; padding: 10px; border-radius: var(--r-sm);
+    background: transparent; border: 1px solid var(--border-strong);
+    text-align: center; font-size: var(--fs-sm); color: var(--fg-mute); cursor: pointer;
+    transition: all var(--d-fast) var(--ease-std);
+  }
+  .pref-chip.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .footer-bar {
+    padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border);
+  }
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="01_启动页.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill">
+    <div class="page-header">
+      <h1 class="page-title">先聊两句</h1>
+      <div class="page-subtitle">让分身知道你大致的方向，不会公开</div>
+    </div>
+
+    <div class="section-h">你的性别</div>
+    <div class="gender-grid">
+      <div class="gender-card is-active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M12 15v8M8 19h8"/></svg>
+        <div class="gender-name">女</div>
+      </div>
+      <div class="gender-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="14" r="6"/><path d="M14 10l8-8M16 2h6v6"/></svg>
+        <div class="gender-name">男</div>
+      </div>
+    </div>
+
+    <div class="section-h">想认识的人</div>
+    <div class="pref-row">
+      <div class="pref-chip is-active">异性</div>
+      <div class="pref-chip">同性</div>
+      <div class="pref-chip">不限</div>
+    </div>
+    <div class="faint mt-2">默认异性，可改 · 后续可在「我的」里调整</div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="03_首页_新用户空状态.html">进入</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  // 性别 / 性向卡片 toggle
+  document.querySelectorAll('.gender-card').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.gender-card').forEach(x => x.classList.remove('is-active'));
+    c.classList.add('is-active');
+  }));
+  document.querySelectorAll('.pref-chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.pref-chip').forEach(x => x.classList.remove('is-active'));
+    c.classList.add('is-active');
+  }));
+</script>
+</body>
+</html>

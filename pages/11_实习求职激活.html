@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>11 实习求职激活</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .stepper { display: flex; gap: 4px; margin: var(--sp-3) 0; }
+  .step { flex: 1; height: 4px; border-radius: 2px; background: var(--bg-mute); }
+  .step.is-done { background: var(--scene-job); }
+  .form-group { margin-bottom: var(--sp-4); }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="04_首页_已激活.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">实习求职</h1>
+      <div class="page-subtitle">1 周 1 次 · 有结果实时出</div>
+    </div>
+    <div class="stepper"><div class="step is-done"></div><div class="step is-done"></div><div class="step is-done"></div><div class="step"></div></div>
+
+    <div class="form-group">
+      <label class="label">学校</label>
+      <input class="input" value="浙江大学" placeholder="搜索学校">
+    </div>
+    <div class="form-group">
+      <label class="label">专业</label>
+      <input class="input" value="计算机科学与技术">
+    </div>
+    <div class="form-group">
+      <label class="label">年级</label>
+      <div class="row gap-2">
+        <div class="chip">大一</div><div class="chip">大二</div>
+        <div class="chip is-active">大三</div><div class="chip">大四</div>
+        <div class="chip">研究生</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">求职状态</label>
+      <div class="row gap-2 wrap">
+        <div class="chip">社招</div>
+        <div class="chip">校招</div>
+        <div class="chip is-active">暑期实习</div>
+        <div class="chip">日常实习</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="label">目标职业（最多 3 个）</label>
+      <div class="row gap-2 wrap">
+        <div class="chip is-active">前端工程师</div>
+        <div class="chip is-active">后端工程师</div>
+        <div class="chip">产品经理</div>
+        <div class="chip">设计师</div>
+        <div class="chip">数据分析</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="04_首页_已激活.html">完成激活</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('is-active')));
+</script>
+</body>
+</html>

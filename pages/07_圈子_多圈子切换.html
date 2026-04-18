@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>07 圈子·多圈子</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .circles { display: flex; gap: var(--sp-2); overflow-x: auto; padding: var(--sp-2) 0 var(--sp-3); }
+  .circles::-webkit-scrollbar { display: none; }
+  .chip { flex-shrink: 0; }
+  .scene-row {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4); background: var(--bg-base);
+    border: 1px solid var(--border); border-radius: var(--r-md);
+    margin-bottom: var(--sp-2); cursor: pointer;
+  }
+  .sr-name { font-weight: 600; color: var(--fg); }
+  .sr-desc { font-size: var(--fs-xs); color: var(--fg-mute); margin-top: 2px; }
+  .sr-arrow { margin-left: auto; color: var(--fg-faint); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">圈子</h1>
+      <div class="page-subtitle">你属于 3 个圈子</div>
+    </div>
+
+    <div class="circles">
+      <div class="chip is-active">🎓 浙大玉泉</div>
+      <div class="chip">🎓 浙大紫金港</div>
+      <div class="chip">📍 杭州西湖</div>
+    </div>
+
+    <div class="card">
+      <div class="row gap-3">
+        <div style="width:40px;height:40px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center">
+          <svg style="width:20px;height:20px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>
+        </div>
+        <div class="grow">
+          <div style="font-weight:600">当前：浙大玉泉</div>
+          <div class="faint mt-2">本圈 1.2 万人 · 已认证</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-h">本圈细分场景</div>
+    <div>
+      <div class="scene-row" data-nav="04_首页_已激活.html">📚 <div><div class="sr-name">图书馆搭子</div><div class="sr-desc">本圈 384 人活跃</div></div><span class="sr-arrow">›</span></div>
+      <div class="scene-row" data-nav="04_首页_已激活.html">📖 <div><div class="sr-name">考研搭子</div><div class="sr-desc">本圈 612 人活跃</div></div><span class="sr-arrow">›</span></div>
+      <div class="scene-row" data-nav="04_首页_已激活.html">🍜 <div><div class="sr-name">食堂搭子</div><div class="sr-desc">本圈 256 人活跃</div></div><span class="sr-arrow">›</span></div>
+      <div class="scene-row" data-nav="04_首页_已激活.html">💪 <div><div class="sr-name">健身搭子</div><div class="sr-desc">本圈 198 人活跃</div></div><span class="sr-arrow">›</span></div>
+      <div class="scene-row" data-nav="04_首页_已激活.html">🎮 <div><div class="sr-name">开黑搭子</div><div class="sr-desc">本圈 432 人活跃</div></div><span class="sr-arrow">›</span></div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tabbar-item" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1L1 12h3v9h7v-6h2v6h7v-9h3L12 2.1z"/></svg><span>首页</span></div>
+    <div class="tabbar-item is-active" data-tab="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg><span>圈子</span></div>
+    <div class="tabbar-item" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>我的</span></div>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.circles .chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('.circles .chip').forEach(x => x.classList.remove('is-active'));
+    c.classList.add('is-active');
+  }));
+</script>
+</body>
+</html>

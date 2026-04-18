@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>05 圈子·未命中</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">圈子</h1>
+      <div class="page-subtitle">"小世界"才有的人，还没向你开放</div>
+    </div>
+
+    <div class="card mt-3">
+      <div class="empty">
+        <div class="empty-illu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        </div>
+        <div class="empty-title">还没有你的圈子</div>
+        <div class="empty-desc">圈子是一个有边界的小世界。一期开放校园圈子，完成学生认证后即可解锁同校匹配。</div>
+        <button class="btn btn-primary mt-3" style="min-width:200px" data-nav="14_校园圈子认证.html">完成校园认证 →</button>
+      </div>
+    </div>
+
+    <div class="section-h">关于圈子</div>
+    <div class="card">
+      <div class="row gap-3">
+        <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <svg style="width:18px;height:18px;color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:600;color:var(--fg)">未来还会有</div>
+          <div class="faint mt-2">区域圈子（按定位）· 公司圈子 · 兴趣圈子。当你命中任意一个，这个 Tab 就会出现。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tabbar-item" data-tab="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1L1 12h3v9h7v-6h2v6h7v-9h3L12 2.1z"/></svg><span>首页</span></div>
+    <div class="tabbar-item is-active" data-tab="circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg><span>圈子</span></div>
+    <div class="tabbar-item" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>我的</span></div>
+  </div>
+</div>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* per-page additions */
+html, body { height: 100%; }
+body { background: var(--bg-app); display: flex; flex-direction: column; }
+.page {
+  flex: 1; display: flex; flex-direction: column;
+  background: var(--bg-app); min-height: 0;
+}
+.fill { flex: 1; min-height: 0; overflow-y: auto; }
+.section-h {
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: 1px;
+  color: var(--fg-faint); text-transform: uppercase;
+  margin: var(--sp-5) 0 var(--sp-2);
+}
+.variant-label {
+  display: inline-block; padding: 4px 10px; border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent);
+  font-size: var(--fs-xs); font-weight: 700; margin-bottom: var(--sp-2);
+}

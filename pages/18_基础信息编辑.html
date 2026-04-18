@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>18 基础信息编辑</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .row-edit {
+    display: flex; align-items: center; gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4); background: var(--bg-base);
+    border-bottom: 1px solid var(--border);
+  }
+  .row-edit .lbl { font-size: var(--fs-base); color: var(--fg); width: 96px; flex-shrink: 0; }
+  .row-edit .val { flex: 1; font-size: var(--fs-base); color: var(--fg-mute); text-align: right; }
+  .row-edit .arrow { color: var(--fg-faint); }
+  .group-list { background: var(--bg-base); border-radius: var(--r-md); border: 1px solid var(--border); overflow: hidden; margin-bottom: var(--sp-3); }
+  .group-list .row-edit:last-child { border-bottom: 0; }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="08_我的_分身管理台.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">基础信息</h1>
+      <div class="page-subtitle">每行可单独编辑 · 自动保存</div>
+    </div>
+
+    <div class="group-list">
+      <div class="row-edit"><span class="lbl">头像</span><div class="val"><div class="avatar-sm avatar" style="background:linear-gradient(135deg,var(--accent),var(--accent-strong));color:#fff;display:inline-flex">我</div></div><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">昵称</span><span class="val">小明</span><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">性别</span><span class="val">女</span><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">微信号</span><span class="val">xiaom_2024</span><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">所在城市</span><span class="val">杭州</span><span class="arrow">›</span></div>
+    </div>
+
+    <div class="section-h">让分身更懂你</div>
+    <div class="group-list">
+      <div class="row-edit"><span class="lbl">一句话介绍</span><span class="val" style="color:var(--fg-faint)">未填</span><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">兴趣标签</span><span class="val">5 个</span><span class="arrow">›</span></div>
+      <div class="row-edit"><span class="lbl">MBTI</span><span class="val">INFJ</span><span class="arrow">›</span></div>
+    </div>
+
+    <div class="section-h">变体 · 编辑昵称</div>
+    <div class="group-list">
+      <div class="row-edit">
+        <span class="lbl">昵称</span>
+        <input class="input" value="小明" style="height:36px;text-align:right">
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="08_我的_分身管理台.html">保存</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+</body>
+</html>

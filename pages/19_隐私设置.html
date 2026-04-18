@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>19 隐私设置</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .group-list { background: var(--bg-base); border-radius: var(--r-md); border: 1px solid var(--border); overflow: hidden; margin-bottom: var(--sp-3); }
+  .row-edit { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-bottom: 1px solid var(--border); }
+  .group-list .row-edit:last-child { border-bottom: 0; }
+  .row-edit .name { font-size: var(--fs-base); color: var(--fg); flex: 1; }
+  .row-edit .desc { font-size: var(--fs-xs); color: var(--fg-mute); margin-top: 2px; }
+  .row-edit .col-text { flex: 1; }
+  .toggle {
+    width: 44px; height: 24px; background: var(--bg-mute); border-radius: 999px;
+    position: relative; cursor: pointer; transition: background var(--d-fast) var(--ease-std);
+  }
+  .toggle::after {
+    content: ''; position: absolute; left: 2px; top: 2px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: left var(--d-fast) var(--ease-std);
+  }
+  .toggle.is-on { background: var(--accent); }
+  .toggle.is-on::after { left: 22px; }
+  .row-edit .arrow { color: var(--fg-faint); }
+  .danger-row .name { color: var(--danger); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="08_我的_分身管理台.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">隐私设置</h1>
+    </div>
+
+    <div class="section-h">权限</div>
+    <div class="group-list">
+      <div class="row-edit">
+        <div class="col-text"><div class="name">允许定位</div><div class="desc">用于"附近"匹配 · 拒绝则用城市兜底</div></div>
+        <div class="toggle is-on"></div>
+      </div>
+      <div class="row-edit">
+        <div class="col-text"><div class="name">接收推送</div><div class="desc">每周匹配公布前提醒一次</div></div>
+        <div class="toggle is-on"></div>
+      </div>
+      <div class="row-edit">
+        <div class="col-text"><div class="name">允许被陌生人加好友</div><div class="desc">关闭后已分配的人无法联系你</div></div>
+        <div class="toggle"></div>
+      </div>
+    </div>
+
+    <div class="section-h">名单</div>
+    <div class="group-list">
+      <div class="row-edit"><div class="name">黑名单</div><span class="muted">2 人</span><span class="arrow">›</span></div>
+    </div>
+
+    <div class="section-h">数据</div>
+    <div class="group-list">
+      <div class="row-edit"><div class="name">导出我的数据</div><span class="arrow">›</span></div>
+      <div class="row-edit danger-row"><div class="name">注销账户</div><span class="arrow" style="color:var(--danger)">›</span></div>
+    </div>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.toggle').forEach(t => t.addEventListener('click', () => t.classList.toggle('is-on')));
+</script>
+</body>
+</html>

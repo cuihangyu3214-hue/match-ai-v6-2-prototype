@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>12 技能交换激活</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .panel {
+    background: var(--bg-base); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: var(--sp-4); margin-bottom: var(--sp-3);
+  }
+  .panel.p-give { border-left: 3px solid var(--scene-skill); }
+  .panel.p-learn { border-left: 3px solid var(--scene-job); }
+  .panel-title { font-size: var(--fs-md); font-weight: 700; display:flex; align-items:center; gap:6px; margin-bottom: var(--sp-2); }
+  .panel-title .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .tag-add {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border: 1.5px dashed var(--border-strong); border-radius: var(--r-pill);
+    font-size: var(--fs-xs); color: var(--fg-mute); cursor: pointer;
+  }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="04_首页_已激活.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">技能交换</h1>
+      <div class="page-subtitle">我会的 ↔ 我想学的 · 3 天 1 次</div>
+    </div>
+
+    <div class="panel p-give">
+      <div class="panel-title"><span class="dot" style="background:var(--scene-skill)"></span>我会的</div>
+      <div class="row gap-2 wrap">
+        <div class="chip is-active">前端开发</div>
+        <div class="chip is-active">PS 修图</div>
+        <div class="tag-add">+ 添加</div>
+      </div>
+      <label class="label mt-3">详述（可选）</label>
+      <textarea class="input" rows="2" style="height:72px;padding:10px;resize:none" placeholder="例如：React 3 年、能讲清 hooks"></textarea>
+    </div>
+
+    <div class="panel p-learn">
+      <div class="panel-title"><span class="dot" style="background:var(--scene-job)"></span>我想学的</div>
+      <div class="row gap-2 wrap">
+        <div class="chip is-active">视频剪辑</div>
+        <div class="chip is-active">日语</div>
+        <div class="tag-add">+ 添加</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="04_首页_已激活.html">完成激活</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('is-active')));
+</script>
+</body>
+</html>

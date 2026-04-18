@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match AI 6.0 · 原型完整版</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { height: 100vh; display: flex; overflow: hidden; }
+
+  /* === sidebar === */
+  .sidebar {
+    width: 280px; height: 100vh; flex-shrink: 0;
+    background: var(--bg-base); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .sb-head { padding: 20px; border-bottom: 1px solid var(--border); }
+  .sb-brand { display: flex; align-items: center; gap: 10px; }
+  .sb-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+  }
+  .sb-logo svg { width: 20px; height: 20px; color: #fff; }
+  .sb-title { font-size: 17px; font-weight: 700; color: var(--fg); }
+  .sb-badge {
+    margin-left: auto; padding: 3px 8px; border-radius: 8px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 11px; font-weight: 700;
+  }
+  .sb-desc { font-size: 12px; color: var(--fg-mute); margin-top: 8px; line-height: 1.6; }
+
+  .sb-body { flex: 1; overflow-y: auto; padding: 8px 12px 16px; }
+  .group { font-size: 11px; font-weight: 600; color: var(--fg-faint);
+    letter-spacing: 1px; padding: 14px 8px 6px; user-select: none; }
+  .nav {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    transition: all .15s; user-select: none; margin-bottom: 2px;
+    color: var(--fg);
+  }
+  .nav:hover { background: var(--bg-mute); }
+  .nav.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav .ic {
+    width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg-mute); color: var(--fg-mute);
+  }
+  .nav.active .ic { background: var(--accent); color: #fff; }
+  .nav .ic svg { width: 14px; height: 14px; }
+  .nav .txt { font-size: 13px; flex: 1; }
+  .nav .num { font-size: 10px; color: var(--fg-faint); font-variant-numeric: tabular-nums; }
+
+  /* === topbar === */
+  .topbar {
+    height: 60px; padding: 0 24px; flex-shrink: 0;
+    border-bottom: 1px solid var(--border); background: var(--bg-base);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .tb-name { font-size: 14px; font-weight: 600; color: var(--fg); }
+  .tb-spacer { flex: 1; }
+
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--bg-mute); cursor: pointer;
+    font-size: 12px; color: var(--fg-mute); user-select: none;
+    transition: all .2s;
+  }
+  .theme-toggle:hover { color: var(--fg); }
+  .theme-toggle svg { width: 14px; height: 14px; }
+
+  .accent-row { display: flex; align-items: center; gap: 6px; padding-left: 12px; border-left: 1px solid var(--border); }
+  .accent-label { font-size: 11px; color: var(--fg-faint); margin-right: 4px; }
+  .swatch {
+    width: 22px; height: 22px; border-radius: 50%; cursor: pointer;
+    transition: transform .15s; border: 2px solid transparent;
+  }
+  .swatch:hover { transform: scale(1.1); }
+  .swatch.is-active { border-color: var(--fg); box-shadow: 0 0 0 2px var(--bg-base) inset; }
+  .sw-indigo { background: #5E6AD2; }
+  .sw-violet { background: #8B5CF6; }
+  .sw-cyan   { background: #0EA5E9; }
+  .sw-amber  { background: #F59E0B; }
+  .sw-mint   { background: #10B981; }
+
+  /* === preview === */
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .preview {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    background: var(--bg-app); padding: 24px;
+  }
+  .frame-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .device-shell {
+    width: 391px; height: 828px; padding: 8px;
+    background: var(--fg);
+    border-radius: 44px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+    position: relative;
+  }
+  .device-shell iframe {
+    width: 375px; height: 812px; border: 0;
+    border-radius: 36px; background: var(--bg-app);
+    display: block;
+  }
+  .indicator {
+    padding: 8px 16px; background: var(--bg-base);
+    border: 1px solid var(--border); border-radius: var(--r-pill);
+    font-size: 12px; color: var(--fg-mute); font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-head">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+        </svg>
+      </div>
+      <div class="sb-title">Match AI</div>
+      <span class="sb-badge">6.0</span>
+    </div>
+    <div class="sb-desc">A2A 多场景社交匹配 · 21 页完整版<br>主题可切 · 主色可换</div>
+  </div>
+
+  <div class="sb-body" id="navList">
+    <div class="group">入口与登录</div>
+    <div class="nav" data-page="01_启动页.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg></div><span class="txt">启动页</span><span class="num">01</span></div>
+    <div class="nav" data-page="02_登录_性别性向.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="txt">登录·性别性向</span><span class="num">02</span></div>
+
+    <div class="group">主 Tab</div>
+    <div class="nav" data-page="03_首页_新用户空状态.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg></div><span class="txt">首页·新用户空</span><span class="num">03</span></div>
+    <div class="nav" data-page="04_首页_已激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg></div><span class="txt">首页·已激活</span><span class="num">04</span></div>
+    <div class="nav" data-page="05_圈子_未命中隐藏.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg></div><span class="txt">圈子·未命中</span><span class="num">05</span></div>
+    <div class="nav" data-page="06_圈子_单圈子.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg></div><span class="txt">圈子·单圈子</span><span class="num">06</span></div>
+    <div class="nav" data-page="07_圈子_多圈子切换.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6"/><circle cx="17" cy="12" r="6"/></svg></div><span class="txt">圈子·多圈子</span><span class="num">07</span></div>
+    <div class="nav" data-page="08_我的_分身管理台.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 22c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div><span class="txt">我的·分身管理台</span><span class="num">08</span></div>
+
+    <div class="group">场景激活</div>
+    <div class="nav" data-page="09_合拍搭子激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><span class="txt">合拍搭子</span><span class="num">09</span></div>
+    <div class="nav" data-page="10_合拍伴侣激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><span class="txt">合拍伴侣</span><span class="num">10</span></div>
+    <div class="nav" data-page="11_实习求职激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><span class="txt">实习求职</span><span class="num">11</span></div>
+    <div class="nav" data-page="12_技能交换激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div><span class="txt">技能交换</span><span class="num">12</span></div>
+    <div class="nav" data-page="13_易物激活.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><span class="txt">易物</span><span class="num">13</span></div>
+    <div class="nav" data-page="14_校园圈子认证.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div><span class="txt">校园圈子认证</span><span class="num">14</span></div>
+
+    <div class="group">拦截 / 详情</div>
+    <div class="nav" data-page="15_微信号填写拦截.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><span class="txt">微信号拦截</span><span class="num">15</span></div>
+    <div class="nav" data-page="16_匹配卡详情.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div><span class="txt">匹配卡详情</span><span class="num">16</span></div>
+
+    <div class="group">我的 · 子页</div>
+    <div class="nav" data-page="17_调教分身.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span class="txt">调教分身</span><span class="num">17</span></div>
+    <div class="nav" data-page="18_基础信息编辑.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><span class="txt">基础信息编辑</span><span class="num">18</span></div>
+    <div class="nav" data-page="19_隐私设置.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><span class="txt">隐私设置</span><span class="num">19</span></div>
+    <div class="nav" data-page="20_关于.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div><span class="txt">关于</span><span class="num">20</span></div>
+    <div class="nav" data-page="21_举报.html"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><span class="txt">举报</span><span class="num">21</span></div>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div class="tb-name">原型预览</div>
+    <div class="tb-spacer"></div>
+    <div class="theme-toggle" id="themeToggle" title="切换浅/暗">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <span id="themeLabel">浅色</span>
+    </div>
+    <div class="accent-row">
+      <span class="accent-label">主色</span>
+      <div class="swatch sw-indigo is-active" data-accent="indigo" title="Indigo"></div>
+      <div class="swatch sw-violet" data-accent="violet" title="Violet"></div>
+      <div class="swatch sw-cyan" data-accent="cyan" title="Cyan"></div>
+      <div class="swatch sw-amber" data-accent="amber" title="Amber"></div>
+      <div class="swatch sw-mint" data-accent="mint" title="Mint"></div>
+    </div>
+  </div>
+
+  <div class="preview">
+    <div class="frame-wrap">
+      <div class="device-shell">
+        <iframe id="frame" src="pages/01_启动页.html"></iframe>
+      </div>
+      <div class="indicator" id="indicator">01 · 启动页</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const frame = document.getElementById('frame');
+  const indicator = document.getElementById('indicator');
+  const navs = document.querySelectorAll('.nav');
+  const root = document.documentElement;
+
+  function loadPage(page, label) {
+    frame.src = 'pages/' + page;
+    if (label) indicator.textContent = label;
+    navs.forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  }
+  // 通过 page 文件名查侧边栏 label
+  function labelFor(page) {
+    const n = Array.from(navs).find(x => x.dataset.page === page);
+    if (!n) return page;
+    return n.querySelector('.num').textContent + ' · ' + n.querySelector('.txt').textContent;
+  }
+
+  navs.forEach(n => {
+    n.addEventListener('click', () => {
+      const page = n.dataset.page;
+      loadPage(page, labelFor(page));
+    });
+  });
+  // default first
+  navs[0].classList.add('active');
+
+  // 接收 iframe 内部跳转消息
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if (d.type === 'nav' && d.page) {
+      loadPage(d.page, labelFor(d.page));
+    }
+  });
+
+  // === theme ===
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const themeIcon = document.getElementById('themeIcon');
+  const moonSvg = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+  const sunSvg = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
+
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeLabel.textContent = t === 'light' ? '浅色' : '暗色';
+    themeIcon.innerHTML = t === 'light' ? sunSvg : moonSvg;
+    syncFrame();
+  }
+  themeToggle.addEventListener('click', () => {
+    const cur = root.getAttribute('data-theme') || 'light';
+    setTheme(cur === 'light' ? 'dark' : 'light');
+  });
+
+  // === accent ===
+  document.querySelectorAll('.swatch').forEach(s => {
+    s.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(x => x.classList.remove('is-active'));
+      s.classList.add('is-active');
+      root.setAttribute('data-accent', s.dataset.accent);
+      syncFrame();
+    });
+  });
+
+  // === sync iframe ===
+  function syncFrame() {
+    const t = root.getAttribute('data-theme') || 'light';
+    const a = root.getAttribute('data-accent') || 'indigo';
+    try {
+      frame.contentWindow.postMessage({ type: 'theme', theme: t, accent: a }, '*');
+      // Direct DOM access works in same origin file:// most cases too
+      const doc = frame.contentDocument;
+      if (doc && doc.documentElement) {
+        doc.documentElement.setAttribute('data-theme', t);
+        doc.documentElement.setAttribute('data-accent', a);
+      }
+    } catch (e) {}
+  }
+  frame.addEventListener('load', syncFrame);
+</script>
+
+</body>
+</html>

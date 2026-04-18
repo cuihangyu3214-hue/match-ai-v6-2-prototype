@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>21 举报</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .target-card {
+    background: var(--bg-base); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4);
+    display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3);
+  }
+  .target-card .name { font-weight: 600; color: var(--fg); }
+  .target-card .meta { font-size: var(--fs-xs); color: var(--fg-mute); }
+  .reasons { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .reason {
+    padding: var(--sp-3); border: 1.5px solid var(--border); border-radius: var(--r-md);
+    background: var(--bg-base); cursor: pointer; transition: all var(--d-fast) var(--ease-std);
+  }
+  .reason:hover { border-color: var(--border-strong); }
+  .reason.is-active { border-color: var(--danger); background: rgba(239,68,68,0.06); color: var(--danger); font-weight: 600; }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+  .promise { display: flex; gap: 8px; padding: var(--sp-3); background: var(--bg-mute); border-radius: var(--r-sm); font-size: var(--fs-xs); color: var(--fg-mute); }
+  .promise svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="16_匹配卡详情.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">举报</h1>
+      <div class="page-subtitle">3 个工作日内审核处理</div>
+    </div>
+
+    <div class="target-card">
+      <div class="avatar" style="background:var(--bg-mute)">小</div>
+      <div class="grow"><div class="name">小野同学</div><div class="meta">浙大 · 大三</div></div>
+    </div>
+
+    <div class="section-h">举报原因（可多选）</div>
+    <div class="reasons">
+      <div class="reason is-active">骚扰 · 反复加好友 / 不当言论</div>
+      <div class="reason">虚假身份 · 非本人 / 假学校</div>
+      <div class="reason">营销广告 · 卖货 / 拉群</div>
+      <div class="reason">色情低俗内容</div>
+      <div class="reason">违法犯罪 · 诈骗 / 涉黄涉赌</div>
+      <div class="reason">其他</div>
+    </div>
+
+    <div class="section-h">补充说明（可选）</div>
+    <textarea class="input" rows="4" style="height:120px;padding:12px;resize:none" placeholder="发生了什么？提供截图或描述会更快处理"></textarea>
+
+    <div class="promise mt-3">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>我们承诺：举报匿名 · 不会让对方知道是谁 · 严重违规永久封号</span>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-danger btn-block" id="reportSubmit">提交举报</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.reason').forEach(r => r.addEventListener('click', () => r.classList.toggle('is-active')));
+  document.getElementById('reportSubmit').addEventListener('click', function () {
+    MA.toast('已提交 · 3 个工作日内处理');
+    setTimeout(function () { MA.nav('16_匹配卡详情.html'); }, 700);
+  });
+</script>
+</body>
+</html>

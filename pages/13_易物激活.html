@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>13 易物激活</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .panel { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-4); margin-bottom: var(--sp-3); }
+  .photo-slot {
+    aspect-ratio: 1; width: 80px; border-radius: var(--r-md);
+    border: 1.5px dashed var(--border-strong); background: var(--bg-mute);
+    display: flex; align-items: center; justify-content: center; color: var(--fg-faint); cursor: pointer;
+  }
+  .photo-slot.has-photo { background: linear-gradient(135deg, var(--scene-swap), #34D399); border:0; color:#fff; font-weight:700; }
+  .slider-row { display: flex; align-items: center; gap: var(--sp-3); }
+  .slider {
+    flex: 1; height: 6px; background: var(--bg-mute); border-radius: 3px; position: relative;
+  }
+  .slider .fill { position: absolute; left:0; top:0; bottom:0; width: 50%; background: var(--scene-swap); border-radius: 3px; }
+  .slider .knob { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 18px; height: 18px; border-radius: 50%; background: var(--bg-base); border: 2px solid var(--scene-swap); }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="04_首页_已激活.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="page-header">
+      <h1 class="page-title">易物</h1>
+      <div class="page-subtitle">价值 ≤ 50 元 · 仅书 / 盲盒 / 手办 / 潮玩</div>
+    </div>
+
+    <div class="panel">
+      <div class="h3 mb-3">我的闲置</div>
+      <label class="label">品类</label>
+      <div class="row gap-2 wrap mb-3">
+        <div class="chip">📚 书</div>
+        <div class="chip is-active">🎁 盲盒</div>
+        <div class="chip">🧸 手办</div>
+        <div class="chip">🎨 潮玩</div>
+      </div>
+      <label class="label">价值（≤ 50 元）</label>
+      <div class="slider-row mb-3">
+        <span class="faint">0</span>
+        <div class="slider"><div class="fill"></div><div class="knob"></div></div>
+        <span style="font-weight:700;color:var(--scene-swap)">25</span>
+      </div>
+      <label class="label">介绍</label>
+      <input class="input" placeholder="例如：泡泡玛特 Molly 太空系列，未拆">
+      <label class="label mt-3">照片（必传 1 张）</label>
+      <div class="row gap-2"><div class="photo-slot has-photo">✓</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="h3 mb-3">我想要的</div>
+      <input class="input" placeholder="例如：日漫手办 / 摄影集 / 任意盲盒">
+    </div>
+
+    <div class="panel">
+      <div class="h3 mb-3">对人的期望</div>
+      <textarea class="input" rows="2" style="height:72px;padding:10px;resize:none" placeholder="例如：同城线下交换、邮寄面交均可"></textarea>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <button class="btn btn-primary btn-block" data-nav="04_首页_已激活.html">完成激活</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => c.classList.toggle('is-active')));
+</script>
+</body>
+</html>

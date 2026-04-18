@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>01 启动页</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="_shell.css">
+<style>
+  .splash {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-app) 60%);
+    padding: var(--sp-6); text-align: center; gap: var(--sp-5);
+  }
+  .splash-logo {
+    width: 96px; height: 96px; border-radius: 28px;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 16px 40px var(--accent-glow);
+  }
+  .splash-logo svg { width: 48px; height: 48px; color: #fff; }
+  .splash-title { font-size: 32px; font-weight: 700; color: var(--fg); letter-spacing: -0.5px; }
+  .splash-tag { font-size: var(--fs-md); color: var(--fg-mute); max-width: 280px; line-height: 1.6; }
+  .splash-cta { width: 100%; max-width: 280px; }
+  .splash-foot { font-size: var(--fs-xs); color: var(--fg-faint); margin-top: var(--sp-3); }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="statusbar">
+      <span>9:41</span>
+      <div class="wechat-capsule">
+        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg>
+        <span class="cap-divider"></span>
+        <svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>
+      </div>
+    </div>
+    <div class="splash">
+      <div class="splash-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.22 4.22l4.24 4.24M15.54 15.54l4.24 4.24M1 12h6M17 12h6M4.22 19.78l4.24-4.24M15.54 8.46l4.24-4.24"/>
+        </svg>
+      </div>
+      <div>
+        <div class="splash-title">Match AI</div>
+        <div class="splash-tag mt-3">让你的分身替你看过<br>千万人，再带最合拍的来</div>
+      </div>
+      <button class="btn btn-primary btn-block splash-cta" data-nav="02_登录_性别性向.html">开始</button>
+      <div class="splash-foot">继续即代表同意《用户协议》和《隐私政策》</div>
+    </div>
+  </div>
+<script src="_nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="indigo">
+<head>
+<meta charset="UTF-8"><title>16 匹配卡详情</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="_shell.css">
+<style>
+  .nav-back { display: flex; align-items: center; gap: 6px; padding: var(--sp-2) var(--sp-4); color: var(--fg-mute); cursor: pointer; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .hero {
+    background: linear-gradient(180deg, var(--accent-soft), transparent 80%);
+    border-radius: var(--r-2xl); padding: var(--sp-5);
+    display: flex; flex-direction: column; align-items: center; gap: var(--sp-3);
+    position: relative;
+  }
+  .hero .pct-badge {
+    position: absolute; top: var(--sp-3); right: var(--sp-3);
+    background: var(--accent); color: #fff; padding: 4px 10px;
+    border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700;
+  }
+  .hero-avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 700; position: relative;
+    box-shadow: 0 8px 32px var(--accent-glow);
+  }
+  .hero-avatar .clone {
+    position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px;
+    border-radius: 50%; background: var(--accent-strong); border: 3px solid var(--bg-app);
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700;
+  }
+  .hero-name { font-size: var(--fs-xl); font-weight: 700; color: var(--fg); }
+  .hero-meta { font-size: var(--fs-sm); color: var(--fg-mute); }
+  .badge-verified {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: var(--r-pill);
+    background: var(--success); color: #fff; font-size: var(--fs-xs); font-weight: 600;
+  }
+  .badge-verified svg { width: 10px; height: 10px; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); }
+  .info-cell { background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3); }
+  .info-label { font-size: var(--fs-xs); color: var(--fg-faint); }
+  .info-val { font-size: var(--fs-md); color: var(--fg); font-weight: 600; margin-top: 4px; }
+  .footer-bar { padding: var(--sp-4); background: var(--bg-base); border-top: 1px solid var(--border); display: flex; gap: var(--sp-2); }
+  .icon-btn { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--bg-mute); display: flex; align-items: center; justify-content: center; color: var(--fg-mute); }
+  .icon-btn svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="statusbar"><span>9:41</span><div class="wechat-capsule"><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg><span class="cap-divider"></span><svg class="cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg></div></div>
+  <div class="nav-back" data-back="04_首页_已激活.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> 返回</div>
+  <div class="scroll fill scroll-pad-bottom">
+    <div class="hero">
+      <span class="pct-badge">92% 合拍</span>
+      <div class="hero-avatar">小<div class="clone">A</div></div>
+      <div class="hero-name">小野同学</div>
+      <div class="hero-meta">浙江大学 · 大三 · ENFP</div>
+      <span class="badge-verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> 学生认证</span>
+    </div>
+
+    <div class="row gap-2 wrap mt-3">
+      <span class="tag tag-pal">合拍搭子</span>
+      <span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">徒步</span>
+      <span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">咖啡</span>
+      <span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">i 人</span>
+      <span class="tag" style="background:var(--bg-mute);color:var(--fg-mute)">独立电影</span>
+    </div>
+
+    <div class="section-h">分身的话</div>
+    <div class="quote">
+      我替你和 TA 聊过——你们都喜欢周末徒步、都是 i 人、都在找一个不需要尬聊的搭子。TA 的分身说："这种人最难找，先聊聊。"
+      <span class="by">— 你的分身 · 22:14</span>
+    </div>
+
+    <div class="section-h">基础信息</div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-label">学校</div><div class="info-val">浙江大学</div></div>
+      <div class="info-cell"><div class="info-label">年级</div><div class="info-val">大三</div></div>
+      <div class="info-cell"><div class="info-label">MBTI</div><div class="info-val">ENFP</div></div>
+      <div class="info-cell"><div class="info-label">城市</div><div class="info-val">杭州</div></div>
+    </div>
+
+    <div class="section-h">破冰 tips</div>
+    <div class="card">
+      <div style="font-size:var(--fs-sm);color:var(--fg);line-height:1.7">
+        💡 "听说你也喜欢徒步？最近爬过哪？"<br>
+        💡 "i 人朋友周末出门吗？我在找搭子。"<br>
+        💡 "看你 ENFP，我 INFJ，应该聊得来。"
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="icon-btn" title="举报" data-nav="21_举报.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+    <button class="btn btn-primary" style="flex:1" data-copy-wechat>复制 TA 的微信号</button>
+  </div>
+</div>
+<script src="_nav.js"></script>
+</body>
+</html>
